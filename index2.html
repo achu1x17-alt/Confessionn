@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Confession 💌</title>
+  <link rel="stylesheet" href="style.css2">
+</head>
+<body>
+
+<!-- MAIN PAGE -->
+<div class="card" id="mainPage">
+  <h1>I need to tell you something 😳</h1>
+
+  <img class="gif"
+    src="https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif"
+    alt="cute gif">
+
+  <p>Will you be my crush? 💖</p>
+
+  <div class="buttons">
+    <button onclick="yesClick()">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<!-- PRANK PAGE -->
+<div class="card prank" id="prankPage">
+  <h1>😂 PRANKED 😂</h1>
+  <p>You really clicked YES huh 😜</p>
+  <p>Redirecting in 4 seconds…</p>
+</div>
+
+<script>
+  // YES → prank + auto redirect
+  function yesClick() {
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("prankPage").style.display = "block";
+
+    setTimeout(() => {
+      window.location.href = "https://www.google.com";
+    }, 4000);
+  }
+
+  // NO button moves away
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("mouseenter", moveButton);
+  noBtn.addEventListener("touchstart", moveButton);
+
+  function moveButton() {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+</script>
+
+</body>
+</html>
